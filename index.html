@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Queen ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+                    BACKGROUND EFFECTS
+    =========================================== -->
+
+    <div id="stars"></div>
+    <div id="particles"></div>
+    <div id="hearts"></div>
+    <div id="flowers"></div>
+    <div id="sparkles"></div>
+
+
+    <!-- ==========================================
+                    APPLICATION
+    =========================================== -->
+
+    <main id="app">
+
+
+        <!-- ======================================
+                        INTRO
+        ======================================= -->
+
+        <section id="intro" class="page active">
+
+            <div class="container">
+
+                <div class="glass">
+
+                    <h1>❤️</h1>
+
+                    <h2>Welcome My Princess</h2>
+
+                    <p id="introText"></p>
+
+                    <button class="btn" id="startBtn">
+
+                        Commencer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+<audio id="music" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+</audio>
+
+        <!-- ======================================
+                        QUIZ
+        ======================================= -->
+
+        <section id="quiz" class="page">
+
+            <div class="container">
+
+                <div class="glass">
+
+                    <h2>❤️ Question</h2>
+
+                    <p id="quizQuestion"></p>
+
+                    <div class="answers">
+
+                        <button class="btn answer"></button>
+                        <button class="btn answer"></button>
+                        <button class="btn answer"></button>
+                        <button class="btn answer"></button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    DRAW HEART
+        ======================================= -->
+
+        <section id="drawScene" class="page">
+
+            <div class="container">
+
+                <div class="glass">
+
+                    <h2>Dessine un cœur ❤️</h2>
+
+                    <p id="drawText"></p>
+
+                    <canvas
+                        id="heartCanvas"
+                        width="700"
+                        height="500">
+                    </canvas>
+
+                    <button class="btn" id="continueDraw">
+
+                        Continuer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    TIMELINE
+        ======================================= -->
+
+        <section id="timeline" class="page">
+
+            <div class="container">
+
+                <div class="glass">
+
+                    <h2 id="timelineDate"></h2>
+
+                    <p id="timelineText"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    CHAT
+        ======================================= -->
+
+        <section id="chatScene" class="page">
+
+            <div class="container">
+
+                <div class="phone">
+
+                    <div class="phone-screen">
+
+                        <div id="chatMessages"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    LETTER
+        ======================================= -->
+
+        <section id="letterScene" class="page">
+
+            <div class="container">
+
+                <div class="letter">
+
+                    <h2>Pour toi ❤️</h2>
+
+                    <div id="letterText"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    POEMS
+        ======================================= -->
+
+        <section id="poemScene" class="page">
+
+            <div class="container">
+
+                <div class="book">
+
+                    <div class="book-header">
+
+                        <h2>ديوان الحب</h2>
+
+                        <p>إلى كِنزة ❤️</p>
+
+                    </div>
+
+                    <div class="book-content">
+
+                        <div
+                            class="column"
+                            id="poemRight">
+                        </div>
+
+                        <div
+                            class="column"
+                            id="poemCenter">
+                        </div>
+
+                        <div
+                            class="column"
+                            id="poemLeft">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                    LOVE QUOTES
+        ======================================= -->
+
+        <section id="quotesScene" class="page">
+
+            <div class="container">
+
+                <div class="glass">
+
+                    <p id="quote"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+                        FINAL
+        ======================================= -->
+
+        <section id="finalScene" class="page">
+
+            <div class="container">
+
+                <div class="glass final-content">
+
+                    <div id="finalHeart">
+
+                        ❤️
+
+                    </div>
+
+                    <h2>10 Juillet</h2>
+
+                    <p id="finalText"></p>
+
+                    <button class="btn" id="restart">
+
+                        Rejouer
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+                        AUDIO
+    =========================================== -->
+
+    <audio id="music" loop></audio>
+
+    <audio id="typing"></audio>
+
+    <audio id="click"></audio>
+
+    <audio id="success"></audio>
+
+
+
+    <!-- ==========================================
+                    JAVASCRIPT
+    =========================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

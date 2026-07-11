@@ -1,0 +1,1515 @@
+/*======================================================
+                    ROOT VARIABLES
+======================================================*/
+
+:root{
+
+    --bg:#050816;
+    --bg2:#0f172a;
+
+    --primary:#ff4d8d;
+    --secondary:#ff7eb3;
+    --accent:#ffd166;
+
+    --white:#ffffff;
+    --light:#f8f9fa;
+    --gray:#b8bcc8;
+
+    --glass:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.15);
+
+    --shadow:
+        0 10px 40px rgba(0,0,0,.35);
+
+    --radius:25px;
+
+    --transition:.4s ease;
+
+}
+
+
+/*======================================================
+                        RESET
+======================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/*======================================================
+                    BODY
+======================================================*/
+
+body{
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color:var(--white);
+
+    background:
+        radial-gradient(circle at top,
+        #172554,
+        #050816 65%);
+
+    position:relative;
+
+}
+
+
+/*======================================================
+                    TYPOGRAPHY
+======================================================*/
+
+h1{
+
+    font-size:5rem;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:20px;
+
+}
+
+h3{
+
+    font-size:1.6rem;
+
+    margin-bottom:15px;
+
+}
+
+p{
+
+    font-size:1.1rem;
+
+    line-height:1.8;
+
+    color:var(--light);
+
+}
+
+button{
+
+    font-family:inherit;
+
+}
+
+canvas{
+
+    display:block;
+
+}
+
+
+/*======================================================
+                    BACKGROUND
+======================================================*/
+
+#stars,
+#particles,
+#hearts,
+#flowers,
+#sparkles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+#stars{
+
+    z-index:0;
+
+}
+
+#particles{
+
+    z-index:1;
+
+}
+
+#hearts{
+
+    z-index:2;
+
+}
+
+#flowers{
+
+    z-index:3;
+
+}
+
+#sparkles{
+
+    z-index:4;
+
+}
+
+
+/*======================================================
+                    APP
+======================================================*/
+
+#app{
+
+    position:relative;
+
+    z-index:20;
+
+    width:100%;
+
+    height:100vh;
+
+}
+
+
+/*======================================================
+                    PAGE
+======================================================*/
+
+.page{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:scale(.96);
+
+    transition:
+        opacity .6s,
+        transform .6s;
+
+}
+
+.page.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:scale(1);
+
+}
+
+
+/*======================================================
+                    CONTAINER
+======================================================*/
+
+.container{
+
+    width:min(1100px,90%);
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/*======================================================
+                SCROLLBAR
+======================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+
+/*======================================================
+                TEXT SELECTION
+======================================================*/
+
+::selection{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+
+/*======================================================
+                UTILITIES
+======================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.center{
+
+    text-align:center;
+
+}
+
+.fade{
+
+    opacity:.5;
+
+}
+
+.blur{
+
+    filter:blur(4px);
+
+}
+/*======================================================
+                        GLASS
+======================================================*/
+
+.glass{
+
+    width:100%;
+
+    max-width:850px;
+
+    padding:50px;
+
+    border-radius:var(--radius);
+
+    background:var(--glass);
+
+    border:1px solid var(--glass-border);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.glass::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-50%;
+
+    left:-50%;
+
+    width:200%;
+
+    height:200%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,.08),
+    transparent 60%);
+
+    pointer-events:none;
+
+}
+
+
+/*======================================================
+                        BUTTONS
+======================================================*/
+
+.btn{
+
+    margin-top:25px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#fff;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+    box-shadow:
+    0 10px 30px rgba(255,77,141,.35);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 18px 35px rgba(255,77,141,.45);
+
+}
+
+.btn:active{
+
+    transform:scale(.96);
+
+}
+
+.answers{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+    margin-top:35px;
+
+}
+
+.answer{
+
+    margin:0;
+
+}
+
+
+/*======================================================
+                        INTRO
+======================================================*/
+
+#intro h1{
+
+    font-size:6rem;
+
+    animation:pulse 2s infinite;
+
+}
+
+#intro h2{
+
+    margin-top:10px;
+
+}
+
+#introText{
+
+    max-width:650px;
+
+    margin:auto;
+
+    margin-top:20px;
+
+    margin-bottom:10px;
+
+}
+
+
+/*======================================================
+                        QUIZ
+======================================================*/
+
+#quizQuestion{
+
+    margin-top:20px;
+
+    margin-bottom:20px;
+
+    font-size:1.3rem;
+
+}
+
+.answer{
+
+    min-height:70px;
+
+}
+
+
+/*======================================================
+                    DRAW HEART
+======================================================*/
+
+#heartCanvas{
+
+    width:100%;
+
+    max-width:700px;
+
+    height:420px;
+
+    margin:30px auto;
+
+    border-radius:20px;
+
+    border:2px dashed rgba(255,255,255,.2);
+
+    background:rgba(255,255,255,.03);
+
+}
+
+#drawText{
+
+    margin-top:20px;
+
+}
+
+
+/*======================================================
+                    TIMELINE
+======================================================*/
+
+#timelineDate{
+
+    font-size:4rem;
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+}
+
+#timelineText{
+
+    max-width:650px;
+
+    margin:auto;
+
+}
+/*======================================================
+                        PHONE
+======================================================*/
+
+.phone{
+
+    width:380px;
+
+    height:720px;
+
+    margin:auto;
+
+    padding:18px;
+
+    border-radius:45px;
+
+    background:#111827;
+
+    border:4px solid rgba(255,255,255,.08);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+
+    position:relative;
+
+}
+
+.phone::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:12px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:120px;
+
+    height:28px;
+
+    border-radius:30px;
+
+    background:#000;
+
+}
+
+.phone-screen{
+
+    width:100%;
+
+    height:100%;
+
+    margin-top:20px;
+
+    overflow-y:auto;
+
+    border-radius:30px;
+
+    padding:20px;
+
+    background:linear-gradient(
+        to bottom,
+        #172554,
+        #0f172a
+    );
+
+}
+
+
+/*======================================================
+                        CHAT
+======================================================*/
+
+#chatMessages{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.message{
+
+    max-width:80%;
+
+    padding:14px 18px;
+
+    border-radius:20px;
+
+    font-size:1rem;
+
+    line-height:1.6;
+
+    animation:fadeUp .5s ease;
+
+}
+
+.message.left{
+
+    align-self:flex-start;
+
+    background:#ffffff;
+
+    color:#111;
+
+    border-bottom-left-radius:6px;
+
+}
+
+.message.right{
+
+    align-self:flex-end;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#fff;
+
+    border-bottom-right-radius:6px;
+
+}
+
+
+/*======================================================
+                        LETTER
+======================================================*/
+
+.letter{
+
+    width:100%;
+
+    max-width:900px;
+
+    padding:60px;
+
+    border-radius:25px;
+
+    background:#fdf6e3;
+
+    color:#2d2d2d;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+
+    text-align:left;
+
+}
+
+.letter h2{
+
+    color:#b22222;
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+#letterText{
+
+    font-size:1.15rem;
+
+    line-height:2;
+
+    white-space:pre-line;
+
+}
+
+
+/*======================================================
+                    TYPEWRITER
+======================================================*/
+
+.cursor{
+
+    display:inline-block;
+
+    width:3px;
+
+    height:1.2em;
+
+    margin-left:3px;
+
+    background:#b22222;
+
+    animation:blink .8s infinite;
+
+}
+
+
+/*======================================================
+                        BOOK
+======================================================*/
+
+.book{
+
+    width:100%;
+
+    max-width:1200px;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    background:#f7ecd2;
+
+    color:#2b2b2b;
+
+    box-shadow:0 25px 70px rgba(0,0,0,.35);
+
+}
+
+.book-header{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.book-header h2{
+
+    color:#6b1d1d;
+
+    margin-bottom:10px;
+
+}
+
+.book-header p{
+
+    color:#555;
+
+}
+
+
+/*======================================================
+                    BOOK CONTENT
+======================================================*/
+
+.book-content{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+
+/*======================================================
+                        COLUMNS
+======================================================*/
+
+.column{
+
+    direction:rtl;
+
+    text-align:right;
+
+    line-height:2.2;
+
+    font-size:1.15rem;
+
+    min-height:650px;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.35);
+
+    border:1px solid rgba(0,0,0,.08);
+
+}
+
+.column p{
+
+    color:#333;
+
+    margin-bottom:12px;
+
+}
+/*======================================================
+                    LOVE QUOTES
+======================================================*/
+
+#quotesScene .glass{
+
+    max-width:900px;
+
+}
+
+#quote{
+
+    font-size:2rem;
+
+    font-style:italic;
+
+    line-height:1.8;
+
+    text-align:center;
+
+    color:var(--white);
+
+    min-height:180px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/*======================================================
+                        FINAL
+======================================================*/
+
+.final-content{
+
+    max-width:900px;
+
+}
+
+#finalHeart{
+
+    font-size:9rem;
+
+    margin-bottom:25px;
+
+    animation:heartbeat 2s infinite;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255,77,141,.6))
+        drop-shadow(0 0 35px rgba(255,77,141,.5));
+
+}
+
+#finalScene h2{
+
+    font-size:3.5rem;
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+}
+
+#finalText{
+
+    max-width:700px;
+
+    margin:auto;
+
+    font-size:1.25rem;
+
+    line-height:2;
+
+}
+
+#restart{
+
+    margin-top:40px;
+
+}
+
+
+/*======================================================
+                    HEARTS
+======================================================*/
+
+.heart{
+
+    position:absolute;
+
+    color:#ff4d8d;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    animation:heartFloat linear forwards;
+
+    opacity:.9;
+
+}
+
+
+/*======================================================
+                    FLOWERS
+======================================================*/
+
+.flower{
+
+    position:absolute;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    animation:flowerFall linear forwards;
+
+    opacity:.85;
+
+}
+
+
+/*======================================================
+                    SPARKLES
+======================================================*/
+
+.sparkle{
+
+    position:absolute;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px white;
+
+    animation:sparkle 1.8s infinite;
+
+}
+
+
+/*======================================================
+                    PARTICLES
+======================================================*/
+
+.particle{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.8);
+
+    animation:particleMove linear forwards;
+
+}
+
+
+/*======================================================
+                    GLOW
+======================================================*/
+
+.glow{
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+        circle,
+        rgba(255,77,141,.35),
+        transparent 70%
+    );
+
+    filter:blur(50px);
+
+    pointer-events:none;
+
+}
+
+
+/*======================================================
+                    HOVER EFFECTS
+======================================================*/
+
+.glass:hover{
+
+    transform:translateY(-5px);
+
+    transition:.4s;
+
+}
+
+.book:hover{
+
+    transform:scale(1.01);
+
+    transition:.4s;
+
+}
+
+.letter:hover{
+
+    transform:scale(1.01);
+
+    transition:.4s;
+
+}
+
+
+/*======================================================
+                SCENE TRANSITIONS
+======================================================*/
+
+.page{
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease,
+        visibility .7s;
+
+}
+
+.page.active{
+
+    animation:pageShow .8s;
+
+}
+/*======================================================
+                    KEYFRAMES
+======================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeOut{
+
+    from{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes pageShow{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    15%{
+
+        transform:scale(1.15);
+
+    }
+
+    30%{
+
+        transform:scale(1);
+
+    }
+
+    45%{
+
+        transform:scale(1.12);
+
+    }
+
+    60%{
+
+        transform:scale(1);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes blink{
+
+    50%{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes sparkle{
+
+    0%{
+
+        opacity:.2;
+
+        transform:scale(.4);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.2);
+
+    }
+
+    100%{
+
+        opacity:.2;
+
+        transform:scale(.4);
+
+    }
+
+}
+
+@keyframes particleMove{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-250px);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:translateY(0) scale(1);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-800px) scale(1.8);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes flowerFall{
+
+    from{
+
+        transform:
+            translateY(-100px)
+            rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+            translateY(120vh)
+            rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes glow{
+
+    0%{
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.4;
+
+    }
+
+}
+
+/*======================================================
+                RESPONSIVE
+======================================================*/
+
+@media(max-width:1200px){
+
+    .book{
+
+        max-width:95%;
+
+    }
+
+}
+
+@media(max-width:992px){
+
+    h1{
+
+        font-size:4rem;
+
+    }
+
+    h2{
+
+        font-size:2rem;
+
+    }
+
+    .glass{
+
+        padding:40px;
+
+    }
+
+    .book-content{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .column{
+
+        min-height:auto;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .phone{
+
+        width:330px;
+
+        height:640px;
+
+    }
+
+    #heartCanvas{
+
+        height:320px;
+
+    }
+
+    h1{
+
+        font-size:3rem;
+
+    }
+
+    h2{
+
+        font-size:1.8rem;
+
+    }
+
+    #quote{
+
+        font-size:1.5rem;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .glass{
+
+        padding:25px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    .answers{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .phone{
+
+        width:100%;
+
+        height:620px;
+
+    }
+
+    #finalHeart{
+
+        font-size:6rem;
+
+    }
+
+}
+
+@media(max-width:400px){
+
+    h1{
+
+        font-size:2.5rem;
+
+    }
+
+    h2{
+
+        font-size:1.5rem;
+
+    }
+
+    p{
+
+        font-size:1rem;
+
+    }
+
+    .glass{
+
+        padding:20px;
+
+    }
+
+}
